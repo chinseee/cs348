@@ -1,0 +1,135 @@
+.account {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.account h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.account__signin {
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.account__signin > p {
+  margin: 4px 0 16px;
+}
+
+/* ---------- profile ---------- */
+.profile__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.profile__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  flex: none;
+}
+.profile__who {
+  flex: 1;
+  min-width: 0;
+}
+.profile__who h2 {
+  overflow-wrap: anywhere;
+}
+
+.profile__country {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.profile__country-row {
+  display: flex;
+  gap: 8px;
+}
+.profile__country-row input {
+  width: 6ch;
+  flex: none;
+}
+.profile__saved,
+.profile__error {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.profile__saved {
+  color: var(--good);
+}
+.profile__error {
+  color: var(--bad);
+}
+
+/* ---------- games ---------- */
+.games__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.games__bulk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.games__actions {
+  text-align: right;
+}
+.games__actions .btn + .btn {
+  margin-left: 6px;
+}
+
+/* ---------- security ---------- */
+.security__section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.security__section h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+.security__section form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.security__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.security__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.security__danger h3 {
+  color: var(--bad);
+}

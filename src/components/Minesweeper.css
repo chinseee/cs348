@@ -1,0 +1,209 @@
+.minesweeper {
+  --cell: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .minesweeper {
+    --cell: 28px;
+  }
+}
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.difficulty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.chip {
+  font: inherit;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.chip:hover {
+  border-color: var(--accent-border);
+}
+.chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.chip--active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chip__meta {
+  font-size: 12px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- game panel ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+  padding: 10px;
+  background: var(--tile);
+  border-radius: 6px;
+  border: 3px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border: 3px solid;
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+  border-radius: 3px;
+}
+
+.lcd {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  padding: 4px 6px;
+  min-width: 3ch;
+  background: #1a0505;
+  color: #ff3b30;
+  border-radius: 3px;
+  text-shadow: 0 0 6px rgba(255, 59, 48, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.face {
+  font-size: 24px;
+  line-height: 1;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  background: var(--tile);
+  border: 3px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  border-radius: 4px;
+  padding: 0;
+}
+.face:active {
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+}
+
+.board-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 3px solid;
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+}
+
+.board {
+  display: grid;
+  width: max-content;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* ---------- cells ---------- */
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: calc(var(--cell) * 0.55);
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  color: var(--text-h);
+}
+.cell:disabled {
+  cursor: default;
+}
+.cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.cell--hidden {
+  cursor: pointer;
+  background: var(--tile);
+  border: 3px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+}
+.cell--hidden:not(:disabled):hover {
+  background: var(--tile-hover);
+}
+.cell--hidden:not(:disabled):active {
+  border: 1px solid var(--grid-line);
+  background: var(--open);
+}
+.cell--flag {
+  font-size: calc(var(--cell) * 0.5);
+}
+
+.cell--open {
+  background: var(--open);
+  border: 1px solid var(--grid-line);
+  cursor: default;
+}
+.cell--exploded {
+  background: #ff4d4d;
+}
+.cell--mine,
+.cell--wrongFlag,
+.cell--exploded {
+  font-size: calc(var(--cell) * 0.5);
+}
+
+.n1 { color: var(--n1); }
+.n2 { color: var(--n2); }
+.n3 { color: var(--n3); }
+.n4 { color: var(--n4); }
+.n5 { color: var(--n5); }
+.n6 { color: var(--n6); }
+.n7 { color: var(--n7); }
+.n8 { color: var(--n8); }
+
+/* ---------- status line ---------- */
+.status {
+  min-height: 1.5em;
+  font-size: 15px;
+}
+.status--won {
+  color: var(--good);
+  font-weight: 600;
+}
+.status--lost {
+  color: var(--bad);
+  font-weight: 600;
+}

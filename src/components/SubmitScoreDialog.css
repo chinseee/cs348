@@ -1,0 +1,77 @@
+.submit-dialog {
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100svh - 32px);
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+.submit-dialog::backdrop {
+  background: rgba(10, 10, 15, 0.45);
+}
+.submit-dialog > * + * {
+  margin-top: 16px;
+}
+
+.submit-dialog__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.submit-dialog__header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+.submit-dialog__icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.submit-dialog__summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.submit-dialog__summary dt {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.submit-dialog__summary dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+.submit-dialog__summary .is-win {
+  color: var(--good);
+}
+.submit-dialog__summary .is-loss {
+  color: var(--bad);
+}
+
+.submit-dialog__prompt {
+  color: var(--text-h);
+}
+
+.submit-dialog__saved {
+  color: var(--good);
+  font-weight: 500;
+}
+
+.submit-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
